@@ -1,0 +1,70 @@
+.button {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--primary-color);
+    color: #FFFFFF;
+    font: 600 13px var(--body-font);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease,
+        box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.button--accent {
+    background: var(--accent-color);
+    color: var(--footer-color);
+    font-size: 13px;
+    padding: 9px 17px;
+    border-radius: 10px;
+}
+
+.button--accent:hover,
+.button--accent:focus-visible {
+    background: var(--primary-color);
+    color: #FFFFFF;
+}
+
+.button--lift:hover,
+.button--lift:focus-visible {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: #FFFFFF;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(142, 21, 35, 0.15);
+}
+
+.button--submit {
+    width: 100%;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    border-radius: 9px;
+}
+
+.button--submit span {
+    font-size: 18px;
+    transition: 0.3s ease;
+}
+
+.button--submit:hover,
+.button--submit:focus-visible {
+    background: var(--footer-color);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(142, 21, 35, 0.2);
+}
+
+.button--submit:hover span,
+.button--submit:focus-visible span {
+    transform: translateX(5px);
+}
+
+@media (min-width: 768px) {
+    .button--accent {
+        font-size: 14px;
+        padding: 10px 18px;
+    }
+}

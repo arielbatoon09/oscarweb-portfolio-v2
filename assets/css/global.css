@@ -1,0 +1,243 @@
+@import "fonts.css";
+
+@import "variable.css";
+
+@import "components/header.css";
+@import "components/footer.css";
+@import "components/button.css";
+@import "components/hero.css";
+@import "components/profile.css";
+@import "components/cards.css";
+@import "components/details-panel.css";
+@import "components/form.css";
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--body-font);
+}
+
+.main {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    isolation: isolate;
+}
+
+.main::before {
+    content: "";
+    position: absolute;
+    inset: 100px 0 0;
+    z-index: -1;
+    background: url("../images/bg.jpg") center / cover no-repeat;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--heading-font);
+}
+
+.surface {
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+}
+
+.enter {
+    animation: transitionIn 0.75s ease;
+}
+
+.section {
+    width: 100%;
+    min-height: 100vh;
+    padding: var(--section-space, 50px) clamp(16px, 6vw, 44px);
+}
+
+.section--centered,
+.section--stack {
+    display: flex;
+    justify-content: center;
+    --section-space: 40px;
+}
+
+.section--centered {
+    --section-space: 40px;
+    position: relative;
+    z-index: 1;
+    align-items: center;
+    min-height: auto;
+}
+
+.section--stack {
+    --section-space: 65px;
+    min-height: calc(100vh - 35px);
+    min-height: calc(100svh - 35px);
+    flex-direction: column;
+}
+
+.section--fill {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+}
+
+.split-layout {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.split-layout--wide {
+    max-width: 1150px;
+    align-items: center;
+    gap: clamp(28px, 6vw, 35px);
+}
+
+.split-layout--compact {
+    max-width: 480px;
+    margin: auto;
+    gap: 20px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-heading--spaced {
+    max-width: 650px;
+    margin: 20px auto 30px;
+}
+
+.section-heading h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    color: var(--text-color);
+}
+
+.section-heading--spaced h1 {
+    font-size: clamp(29px, 6vw, 36px);
+}
+
+.heading-accent {
+    color: var(--primary-color);
+}
+
+.section-heading p {
+    max-width: 550px;
+    margin: 12px auto 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted-color);
+}
+
+.section-heading--spaced p {
+    max-width: none;
+    margin-top: 15px;
+    line-height: 1.8;
+    font-size: clamp(12px, 2.5vw, 14px);
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--primary-color);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+    .section {
+        --section-space: 60px;
+        padding-inline: 6%;
+    }
+
+    .section--centered {
+        --section-space: 65px;
+        min-height: 100vh;
+    }
+
+    .section--stack {
+        --section-space: 55px;
+    }
+
+    .split-layout--wide {
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    }
+
+    .split-layout--compact {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 1100px;
+    }
+
+    .section-heading {
+        margin-bottom: 45px;
+    }
+
+    .section-heading--spaced h1 {
+        font-size: clamp(30px, 4vw, 45px);
+    }
+}
+
+@media (min-width: 1024px) {
+    .section {
+        --section-space: 70px;
+        padding-inline: 8%;
+    }
+
+    .section--centered {
+        --section-space: 80px;
+    }
+
+    .section--stack {
+        --section-space: 65px;
+    }
+
+    .split-layout--wide,
+    .split-layout--compact {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+
+    .split-layout--wide {
+        gap: 65px;
+    }
+
+    .split-layout--compact {
+        gap: 35px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@keyframes transitionIn {
+    from {
+        opacity: 0;
+        transform: rotateX(-10deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: rotateX(0);
+    }
+}

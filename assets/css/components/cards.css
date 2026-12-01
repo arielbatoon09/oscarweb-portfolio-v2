@@ -1,0 +1,135 @@
+.card-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.feature-card,
+.highlight-card {
+    transition: 0.35s ease;
+    padding: 15px;
+}
+
+.feature-card:hover,
+.highlight-card:hover {
+    border-color: var(--accent-color);
+}
+
+.card-grid--features {
+    gap: 16px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.feature-card {
+    padding: 23px 20px;
+    border-radius: 15px;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.feature-card-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--primary-color);
+    color: #FFFFFF;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.feature-card h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted-color);
+}
+
+.feature-card span {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 6px 13px;
+    background: rgba(212, 163, 115, 0.18);
+    color: #79512F;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.card-grid--highlights {
+    gap: 12px;
+    margin-top: 25px;
+    margin-bottom: 30px;
+}
+
+.highlight-card {
+    padding: 15px 12px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(142, 21, 35, 0.12);
+    border-radius: 12px;
+}
+
+.highlight-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+}
+
+.highlight-card-number {
+    font-family: var(--heading-font);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 6px;
+}
+
+.highlight-card-label {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text-color);
+}
+
+@media (min-width: 768px) {
+    .card-grid--features {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .feature-card {
+        padding: 28px 24px;
+    }
+
+    .feature-card p {
+        min-height: 44px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .card-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card-grid--highlights {
+        margin-top: 30px;
+    }
+
+    .highlight-card {
+        padding: 15px 12px;
+    }
+
+    .highlight-card-number {
+        font-size: 22px;
+    }
+}
